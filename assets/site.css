@@ -225,17 +225,6 @@ div.action > p + p { margin-top: 1em; }
 .board span { position: relative; padding: 2px 10px; background: var(--sheet); font: 700 20px/1.2 var(--hand); color: var(--soft);
   transform: rotate(-3deg); }
 
-/* The record: titles and dates exactly as on LinkedIn */
-.record { list-style: none; padding: 0; margin: 10px 0 8px; border-top: 1px dashed var(--rule); }
-.record > li { display: grid; grid-template-columns: 24ch minmax(0, 1fr); gap: 4px 20px; padding: 16px 0;
-  border-bottom: 1px dashed var(--rule); }
-.record .when { font-size: 15px; color: var(--soft); padding-top: 2px; }
-.record .org { font-weight: 700; text-transform: uppercase; }
-.record h3 { font-weight: 700; }
-.record .what { color: var(--soft); max-width: 52ch; }
-.record .roles { display: grid; gap: 14px; }
-.record .roles .org + div { margin-top: -6px; }
-.record .meta { font-size: 15px; color: var(--soft); }
 
 /* The napkin on the contact page: a square café napkin (picture: tools/make-paper-props.py, incl. its own shadow)
    with the addresses written on it in pencil. The text scales with the napkin, so it always fits. */
@@ -323,7 +312,6 @@ div.action > p + p { margin-top: 1em; }
   .tabs { margin-left: 0; }
   .moves { padding-left: 3ch; }
   .board { max-width: none; }
-  .record > li { grid-template-columns: minmax(0, 1fr); }
   .napkin { width: 92%; margin-left: 2%; }
   [data-draft]::before { right: -0.95em; }
   .desk { padding: 0 16px 36px; }
