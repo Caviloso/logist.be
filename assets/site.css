@@ -266,7 +266,7 @@ div.action > p + p { margin-top: 1em; }
 
 /* End of the page */
 .end { display: grid; justify-items: center; gap: 4px; margin-top: 44px; text-align: center; clear: both; }
-.end .theend { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; margin-bottom: 6px; }
+.end .theend { font-weight: 700; margin-bottom: 6px; }   /* no underline: on this page an underline means a link */
 .end p { margin: 0; }
 .sheet > .trans { clear: both; }
 
@@ -286,7 +286,7 @@ div.action > p + p { margin-top: 1em; }
   .rewrite .note svg { margin: 0 0 14px -8px; transform: rotate(40deg) scaleY(-1); }
 }
 @media (max-width: 820px) {
-  :root { --size: 16px; --pad-left: 40px; --pad-right: 18px; --overhang: 0px; }
+  :root { --size: 16px; --pad-left: 22px; --pad-right: 18px; --overhang: 0px; }
   .bar { padding: 12px 16px; font-size: 12px; }
   .js .menu-btn { display: block; }
   .js .site-nav { display: none; flex-basis: 100%; }
@@ -294,13 +294,14 @@ div.action > p + p { margin-top: 1em; }
   .js .bar.open .site-nav ul { flex-direction: column; gap: 0; padding: 4px 0 8px; }
   .js .bar.open .site-nav a { padding: 8px 0 4px; margin: 2px 0; font-size: 14px; }
   .sheet { width: auto; margin: 0 0 28px; padding: 40px max(var(--pad-right), env(safe-area-inset-right, 0px)) 44px max(var(--pad-left), env(safe-area-inset-left, 0px)); }
-  .holes { left: 12px; padding: 80px 0; }
-  .holes i { width: 11px; height: 11px; }
+  /* No punched holes on phones: at this size they read as stray bullet points, and the text needs the margin. */
+  .holes { display: none; }
   .rev { top: 12px; right: 16px; font-size: 11px; }
   .title-page { padding: 14px 0 32px; }
   .title-page h1 { font-size: 1.3em; }
   .slug::before { position: static; content: counter(scene) ". "; }
   .slug::after { content: none; }
+  .shots { clear: both; }   /* a list beside the floated photo gets too narrow on a phone */
   .char { margin-left: 30%; }
   .paren { margin-left: 20%; }
   .dlg { margin-left: 10%; max-width: none; }
