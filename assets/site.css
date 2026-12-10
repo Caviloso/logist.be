@@ -29,6 +29,7 @@
   --soft: #4b5263;
   --rule: #a9b6cb;
   --pencil: #d22f27;          /* red pencil: edits, and drafts Kevin still has to rewrite */
+  --link-hover: #c42a22;      /* a link under the mouse: the pencil red, a shade darker so it keeps 4.5:1 on the paper */
   --photo: #ffffff;           /* photo borders, the napkin */
   --tape: rgba(236, 226, 196, 0.78); /* masking tape */
   --lamp: 0.11;               /* warm desk-lamp light on the wood */
@@ -65,7 +66,7 @@
     --lamp: 0.13; --dim: 0.72; --night: 0.42;
     --sheet: #222a37; --sheet-edge: #151a23; --sheet-edge-2: #2e3746;
     --ink: #e8e2d6; --soft: #b4bcc9; --rule: #4c5872;
-    --pencil: #ff9282;
+    --pencil: #ff9282; --link-hover: #ff9282;
     --photo: #1b1b1c; --photo-ink: #d9d4ca;
     --tape: rgba(201, 188, 152, 0.5);
     --hover: rgba(255, 255, 255, 0.06); --shadow: rgba(0, 0, 0, 0.75);
@@ -140,7 +141,7 @@ main p, main h1, main h2, main h3, main ul, main ol, main figure { margin: 0; }
 main h1, main h2, main h3 { font-size: inherit; line-height: inherit; }
 
 .sheet a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.sheet a:hover { color: var(--pencil); }
+.sheet a:hover { color: var(--link-hover); }
 .sheet a:focus-visible { outline: 2px solid var(--pencil); outline-offset: 2px; }
 
 /* Title page: every page but Home opens with one, the way a script does. */
@@ -272,8 +273,10 @@ div.action > p + p { margin-top: 1em; }
 /* ---------- Under the page, on the desk ---------- */
 .desk { max-width: 1000px; margin: 0 auto; padding: 0 24px 44px; display: grid; justify-items: center; gap: 14px; text-align: center;
   color: var(--desk-soft); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
-.desk ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; }
+.desk ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; }
 .desk a { color: var(--desk-text); text-decoration: none; }
+/* At least 24 pixels tall, so the links are easy to hit with a thumb (WCAG 2.2, target size). */
+.desk li a { display: inline-block; padding: 5px 0; }
 .desk a:hover, .desk a[aria-current] { color: var(--desk-bright); }
 .desk p { margin: 0; }
 
