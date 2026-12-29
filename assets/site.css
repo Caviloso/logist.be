@@ -269,6 +269,7 @@ div.action > p + p { margin-top: 1em; }
 .desk a { color: var(--desk-text); text-decoration: none; }
 /* At least 24 pixels tall, so the links are easy to hit with a thumb (WCAG 2.2, target size). */
 .desk li a { display: inline-block; padding: 5px 0; }
+.desk .privacy { display: inline-block; padding: 5px 0; text-decoration: underline; text-underline-offset: 3px; }
 .desk a:hover, .desk a[aria-current] { color: var(--desk-bright); }
 .desk p { margin: 0; }
 
